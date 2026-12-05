@@ -28,8 +28,6 @@ jobs:
           unzip -q jiamen.zip -d dist
           unzip -q xisang.zip -d dist
           unzip -q tuihuo.zip -d dist
-      - name: Entry page, 404 page and short links
-        run: |
           cat > dist/index.html <<'HTML'
           <!doctype html>
           <html lang="zh-CN">
@@ -60,51 +58,6 @@ jobs:
           </body>
           </html>
           HTML
-          cat > dist/404.html <<'HTML'
-          <!doctype html>
-          <html lang="zh-CN">
-          <head>
-            <meta charset="utf-8">
-            <meta name="viewport" content="width=device-width,initial-scale=1">
-            <title>这个地址没有页面 · QXY ARG</title>
-            <style>
-              body{margin:0;min-height:100vh;display:grid;place-items:center;background:#120f0e;color:#e8ded0;font-family:"Noto Serif SC",serif}
-              main{width:min(560px,86vw);padding:40px;border:1px solid #5b4a3d;background:#1b1614}
-              h1{font-size:26px;margin:0 0 12px;letter-spacing:.06em}
-              p{color:#a89783;margin:0 0 22px;line-height:1.85;font-size:15px}
-              ul{list-style:none;padding:0;margin:0;display:grid;gap:12px}
-              a{display:block;padding:14px 18px;border:1px solid #6a5547;color:#f0e3d2;text-decoration:none}
-              a:hover{border-color:#b08a6a;background:#241c18}
-              small{display:block;margin-top:20px;color:#7d6e5f;line-height:1.7}
-            </style>
-          </head>
-          <body>
-            <main>
-              <h1>这个地址没有页面</h1>
-              <p>地址可能少了一个字母、大小写不对，或者是从旧链接点进来的。三个作品都能从下面进。</p>
-              <ul>
-                <li><a href="/qxy-arg-games/jiamen/">嫁妹</a></li>
-                <li><a href="/qxy-arg-games/xisang/">喜丧</a></li>
-                <li><a href="/qxy-arg-games/tuihuo/">退货·夜班版</a></li>
-              </ul>
-              <small>旧地址 jiamen-huaidetang.netlify.app、voluble-brigadeiros-8e2827.netlify.app、tuihuo-yeban.netlify.app 已停用，请用上面的新地址。</small>
-            </main>
-            <script>
-            (function(){
-              var map = { 'xi-sang': 'xisang', 'jia-mei': 'jiamen', 'tui-huo': 'tuihuo' };
-              var p = location.pathname.replace(/^\/qxy-arg-games\/?/, '');
-              var parts = p.split('/');
-              var seg = (parts[0] || '').toLowerCase();
-              if (map[seg]) location.replace('/qxy-arg-games/' + map[seg] + '/' + parts.slice(1).join('/'));
-            })();
-            </script>
-          </body>
-          </html>
-          HTML
-          mkdir -p dist/xi-sang dist/jia-mei dist/tui-huo
-          printf '<meta charset="utf-8"><meta http-equiv="refresh" content="0;url=/qxy-arg-games/xisang/"><p><a href="/qxy-arg-games/xisang/">进入《喜丧》</a></p>\n' > dist/xi-sang/index.html
-          printf '<meta charset="utf-8"><meta http-equiv="refresh" content="0;url=/qxy-arg-games/jiamen/"><p><a href="/qxy-arg-games/jiamen/">进入《嫁妹》</a></p>\n' > dist/jia-mei/index.html
-          printf '<meta charset="utf-8"><meta http-equiv="refresh" content="0;url=/qxy-arg-games/tuihuo/"><p><a href="/qxy-arg-games/tuihuo/">进入《退货·夜班版》</a></p>\n' > dist/tui-huo/index.html
       - uses: actions/configure-pages@v5
         with:
           enablement: true
